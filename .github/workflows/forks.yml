@@ -1,0 +1,31 @@
+name: 公开分支巡查
+
+on:
+  fork:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    if: github.repository == 'Xinze-Li-Moqian/self-defense-us' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 按最近推送时间列出公开 Fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/forks?per_page=100" |
+            jq -sr '
+              (add // [] | map(select(.private == false)) | sort_by(.pushed_at) | reverse) as $repos |
+              "### 公开 Fork 共 \($repos | length) 个",
+              "",
+              "| 仓库 | 创建时间（UTC） | 最近推送（UTC） |",
+              "|---|---|---|",
+              ($repos[] | "| [\(.full_name)](\(.html_url)) | \(.created_at) | \(.pushed_at // "无记录") |")
+            ' >> "$GITHUB_STEP_SUMMARY"

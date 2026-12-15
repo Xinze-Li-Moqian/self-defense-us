@@ -1,0 +1,44 @@
+name: 资料补充与勘误
+description: 提交一项可查证的法律条文、判例、史料或译文
+title: "[资料] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **免责声明**　本项目仅供法律科普与学术研究，不构成法律意见。严禁将本项目用于主动攻击或伤害他人。
+
+        请勿提交私人联系方式、受害者影像或未公开的案件材料。
+  - type: input
+    id: section
+    attributes:
+      label: 篇目及原文位置
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 补充资料或建议修订文字
+      description: 请区分原文、译文与个人解读，并说明适用范围。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 原始来源链接
+      description: 法律条文须提供州议会、法院或发布机关的原文链接。
+      placeholder: https://www.nysenate.gov/legislation/laws/PEN/35.15
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: 适用地区、条款编号或引文位置
+      description: 判例请列案名、法院和页码。音视频请列时间码。
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 来源版本及查阅日期
+    validations:
+      required: true
